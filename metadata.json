@@ -1,0 +1,8 @@
+{
+  "name": "Remix SITAPAS LPP KELAS IIA MALANG (Sistem InformasiTahanan Lapas)",
+  "description": "Informasi Tahanan \u0026 Kunjungan — LPP Kelas IIA Malang Portal informasi tahanan baru, status kunjungan, syarat surat izin, jadwal kunjungan, serta panduan barang titipan bagi keluarga warga binaan Lembaga Pemasyarakatan Perempuan Kelas IIA Malang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
