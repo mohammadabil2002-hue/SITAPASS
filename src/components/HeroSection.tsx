@@ -86,7 +86,7 @@ export function HeroSection({
           </p>
 
           <h1 className="mt-3 text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight [text-wrap:balance]">
-            Selamat Datang di Layanan Informasi LPP Malang
+            Selamat Datang di Informasi Layanan Kunjungan LPP Malang
           </h1>
 
           <p className="mt-3 text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
