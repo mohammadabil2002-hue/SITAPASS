@@ -1,17 +1,5 @@
 import { useMemo, useState } from 'react';
-import {
-  AlertCircle,
-  CheckCircle2,
-  Eye,
-  Link2,
-  Pencil,
-  Plus,
-  RefreshCw,
-  RotateCcw,
-  Search,
-  Trash2,
-  XCircle,
-} from 'lucide-react';
+import { CheckCircle2, Eye, Search, XCircle } from 'lucide-react';
 import type { InmateRecord } from '../data/lapasData';
 
 interface InmateRegistrySectionProps {
@@ -19,17 +7,6 @@ interface InmateRegistrySectionProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
   onSelectInmate: (inmate: InmateRecord) => void;
-  onAddNew: () => void;
-  onEditInmate: (inmate: InmateRecord) => void;
-  onDeleteInmate: (id: string) => void;
-  onResetDefaults: () => void;
-  isCustomized: boolean;
-  sheetConnected: boolean;
-  sheetSyncing: boolean;
-  sheetError: string;
-  sheetLastSyncedAt: Date | null;
-  onOpenSheetModal: () => void;
-  onSyncSheet: () => void;
 }
 
 type StatusFilter = 'ALL' | 'BISA' | 'TIDAK';
@@ -43,20 +20,8 @@ export function InmateRegistrySection({
   searchQuery,
   onSearchChange,
   onSelectInmate,
-  onAddNew,
-  onEditInmate,
-  onDeleteInmate,
-  onResetDefaults,
-  isCustomized,
-  sheetConnected,
-  sheetSyncing,
-  sheetError,
-  sheetLastSyncedAt,
-  onOpenSheetModal,
-  onSyncSheet,
 }: InmateRegistrySectionProps) {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
-  const [staffMode, setStaffMode] = useState(false);
 
   const filteredInmates = useMemo(() => {
     const rawQuery = searchQuery.toLowerCase().trim();
@@ -97,108 +62,18 @@ export function InmateRegistrySection({
   return (
     <section id="daftar-tahanan" className="py-12 lg:py-16 border-b border-slate-200 bg-[#F3F4F6]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold tracking-widest uppercase text-[#B89246]">
-              01. Informasi Tahanan
-            </p>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0D2448] [text-wrap:balance]">
-              Daftar Tahanan & Status Kunjungan
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
-              Periksa nomor registrasi, nama tahanan, pasal pidana, status tahanan, keterangan
-              kunjungan, dan asal instansi surat izin mengunjungi.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setStaffMode((prev) => !prev)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                staffMode
-                  ? 'bg-[#0D2448] text-white border-[#0D2448]'
-                  : 'bg-white text-[#0D2448] border-slate-300 hover:bg-slate-50'
-              }`}
-            >
-              {staffMode ? 'Tutup Mode Kelola Data' : 'Kelola Data (Petugas)'}
-            </button>
-
-            {staffMode && (
-              <>
-                <button
-                  type="button"
-                  onClick={onOpenSheetModal}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    sheetConnected
-                      ? 'bg-[#F0FDF4] text-[#14532D] border-[#BBF7D0] hover:bg-[#DCFCE7]'
-                      : 'bg-white text-[#0D2448] border-slate-300 hover:bg-slate-50'
-                  }`}
-                >
-                  <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  {sheetConnected ? 'Google Sheet Terhubung' : 'Hubungkan Google Sheet'}
-                </button>
-
-                {sheetConnected && (
-                  <button
-                    type="button"
-                    onClick={onSyncSheet}
-                    disabled={sheetSyncing}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-white text-[#0D2448] border border-slate-300 hover:bg-slate-50 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <RefreshCw
-                      className={`w-3.5 h-3.5 ${sheetSyncing ? 'animate-spin' : ''}`}
-                      aria-hidden="true"
-                    />
-                    Muat Ulang
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={onAddNew}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#D4B06A] text-[#0D2448] hover:bg-[#C5A058] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  Tambah Tahanan
-                </button>
-              </>
-            )}
-
-            {staffMode && isCustomized && !sheetConnected && (
-              <button
-                type="button"
-                onClick={onResetDefaults}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                Reset Contoh
-              </button>
-            )}
-          </div>
+        <div>
+          <p className="text-xs font-semibold tracking-widest uppercase text-[#B89246]">
+            01. Informasi Tahanan
+          </p>
+          <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#0D2448] [text-wrap:balance]">
+            Daftar Tahanan & Status Kunjungan
+          </h2>
+          <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+            Periksa nomor registrasi, nama tahanan, pasal pidana, status tahanan, keterangan
+            kunjungan, dan asal instansi surat izin mengunjungi.
+          </p>
         </div>
-
-        {staffMode && sheetError && (
-          <div className="mt-4 flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#991B1B]">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-            <span>{sheetError}</span>
-          </div>
-        )}
-
-        {staffMode && sheetConnected && !sheetError && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-xs text-[#14532D]">
-            <span>
-              Tabel tersinkronisasi dari Google Sheets
-              {sheetLastSyncedAt
-                ? ` (diperbarui pukul ${sheetLastSyncedAt.toLocaleTimeString('id-ID', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                  })})`
-                : ''}
-              . Edit langsung di Google Sheets lalu klik <strong>Muat Ulang</strong> untuk melihat perubahan.
-            </span>
-          </div>
-        )}
 
         {/* Search & Filter Controls */}
         <div className="mt-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -326,37 +201,14 @@ export function InmateRegistrySection({
                           {item.izinDari}
                         </td>
                         <td className="py-4 px-4 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => onSelectInmate(item)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0D2448] bg-white border border-slate-200 hover:border-[#D4B06A] hover:bg-[#D4B06A]/15 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                            >
-                              <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                              Detail
-                            </button>
-
-                            {staffMode && (
-                              <>
-                                <button
-                                  type="button"
-                                  onClick={() => onEditInmate(item)}
-                                  aria-label={`Ubah data ${item.nama}`}
-                                  className="inline-flex items-center justify-center w-8 h-8 text-slate-600 hover:text-[#0D2448] border border-slate-200 rounded-md hover:bg-slate-100 cursor-pointer"
-                                >
-                                  <Pencil className="w-3.5 h-3.5" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => onDeleteInmate(item.id)}
-                                  aria-label={`Hapus data ${item.nama}`}
-                                  className="inline-flex items-center justify-center w-8 h-8 text-[#991B1B] border border-slate-200 rounded-md hover:bg-[#FEF2F2] cursor-pointer"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
-                              </>
-                            )}
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => onSelectInmate(item)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0D2448] bg-white border border-slate-200 hover:border-[#D4B06A] hover:bg-[#D4B06A]/15 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                            Detail
+                          </button>
                         </td>
                       </tr>
                     );
@@ -436,35 +288,15 @@ export function InmateRegistrySection({
                     </div>
                   </dl>
 
-                  <div className="pt-2 flex items-center justify-between gap-2">
+                  <div className="pt-2">
                     <button
                       type="button"
                       onClick={() => onSelectInmate(item)}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-[#0D2448] bg-[#F3F4F6] border border-slate-200 rounded-lg cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-[#0D2448] bg-[#F3F4F6] border border-slate-200 rounded-lg cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                       Lihat Detail & Syarat Izin
                     </button>
-                    {staffMode && (
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => onEditInmate(item)}
-                          aria-label={`Ubah data ${item.nama}`}
-                          className="inline-flex items-center justify-center w-10 h-10 text-slate-600 border border-slate-200 rounded-lg cursor-pointer"
-                        >
-                          <Pencil className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onDeleteInmate(item.id)}
-                          aria-label={`Hapus data ${item.nama}`}
-                          className="inline-flex items-center justify-center w-10 h-10 text-[#991B1B] border border-slate-200 rounded-lg cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    )}
                   </div>
                 </div>
               );
